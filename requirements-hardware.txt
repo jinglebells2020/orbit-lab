@@ -1,0 +1,5 @@
+-r requirements.txt
+pyserial>=3.5,<4
+PyVISA>=1.14,<2
+PyVISA-py>=0.7,<1
+PyUSB>=1.2,<2

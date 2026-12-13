@@ -1,0 +1,53 @@
+# Copy to bench.usb.toml and fill in your own instruments. bench.usb.toml is ignored by git.
+# To list what's plugged in, run this with the bridge stopped:
+#   ./.venv/bin/python -m bench instruments --identify --backend @py
+# Delete any instrument you don't have. With no bench.usb.toml at all, the bridge looks for USB instruments by itself.
+
+current_limit = 0.05
+# Highest supply setpoint Bench Partner may set (the E36104A goes to 35 V).
+max_volts = 35
+# Below this voltage the setpoint can change while the output is on. At or above it, output must be off first.
+live_change_max_volts = 12
+
+[persona]
+# The lab assistant's name for you. He almost calls you something else first.
+# name = "Your name"
+# The speaking voice, always read with a British accent. Say "try another voice" to hear the others
+# (ballad, fable, onyx, ash, echo, cedar); the last one you hear is kept in logs/voice.json.
+voice = "ballad"
+
+[scope_orb]
+# Draws the orb on the scope. It needs generator 1 -> scope CH1 and generator 2 -> scope CH2 in the wiring notes.
+#   false  only when you ask ("show your orb on the scope")
+#   true   on screen from the start
+#   "cue"  loaded at startup out of sight; it appears when you say "You there?"
+home = false
+
+[supply]
+resource = "USB0::10893::2050::YOUR_SUPPLY_SERIAL::0::INSTR"
+serial = "YOUR_SUPPLY_SERIAL"
+backend = "@py"
+
+[generator]
+resource = "USB0::2391::11271::YOUR_GENERATOR_SERIAL::0::INSTR"
+model = "33522B"
+serial = "YOUR_GENERATOR_SERIAL"
+backend = "@py"
+# true lets voice turn the output on. Each enable reads the signal back and waits for your yes.
+allow_output = false
+# Optional limits for voice enable. Defaults: 10 V peak and the model's top frequency.
+# max_output_peak_volts = 5
+# max_output_hz = 1000000
+
+[dmm]
+resource = "USB0::2391::7431::YOUR_DMM_SERIAL::0::INSTR"
+model = "34460A"
+serial = "YOUR_DMM_SERIAL"
+backend = "@py"
+programming = true
+
+[scope]
+resource = "USB0::2391::6040::YOUR_SCOPE_SERIAL::0::INSTR"
+model = "MSO-X 2014A"
+serial = "YOUR_SCOPE_SERIAL"
+backend = "@py"

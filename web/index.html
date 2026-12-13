@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Bench Partner</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/console.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-supply" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M5.5 9h6m-6 3h4m6-2.5h2m-2 5h2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="bar-inner">
+    <div class="identity-group">
+      <a class="identity" href="#console" aria-label="Bench Partner console">Bench Partner</a>
+      <span class="bridge-mode"><span id="transport" class="transport" title="Connecting"><i class="dot"></i><span class="sr-only">Connecting</span></span><span id="mode">Connecting</span></span>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="off" class="off-button" hidden title="Turn the supply output off now">Output off</button>
+      <nav class="views" aria-label="Pages"><a href="#console">Console</a><a href="#lab">Lab</a><a href="#instruments">Instruments</a><a href="#activity">Activity</a></nav>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <div id="global-review"></div>
+  <section class="console" data-view="console" aria-labelledby="page-title">
+    <h1 id="page-title" class="sr-only">Bench voice console</h1>
+    <button class="orb-stage" type="button" id="mic" disabled aria-label="Start voice" aria-pressed="false" title="Start voice">
+      <canvas id="orb" width="320" height="320" aria-hidden="true"></canvas>
+    </button>
+    <div class="conversation">
+      <p id="voice-status" role="status"><label for="mic" id="voice-text">Connecting…</label></p>
+      <div id="console-review">
+        <section class="confirmation" id="confirmation" aria-label="Pending instrument change" hidden>
+          <p id="confirmation-text" role="status" aria-atomic="true"></p>
+          <div class="readback-status">
+            <span id="approval-cue" role="status"></span>
+            <span id="deadline" role="timer" aria-live="off" aria-label="Time remaining" hidden></span>
+          </div>
+          <div class="readback-actions" id="readback-actions" hidden>
+            <button type="button" id="cancel-change">Cancel</button>
+            <button type="button" id="confirm-change" class="confirm-button">Confirm</button>
+          </div>
+        </section>
+      </div>
+      <a id="lab-banner" class="lab-banner" href="#lab" hidden></a>
+      <form class="compose" id="composer" hidden>
+        <label class="sr-only" for="command">Bench command</label>
+        <input id="command" name="command" placeholder="Type a command, like “set the supply to 3.3 volts”" maxlength="500" autocomplete="off" enterkeyhint="send">
+        <button type="submit" aria-label="Send command">↑</button>
+      </form>
+      <div class="mic-picker" id="mic-picker" hidden>
+        <label for="mic-input">Microphone</label>
+        <select id="mic-input"><option value="">System default</option></select>
+      </div>
+    </div>
+  </section>
+
+  <section data-view="lab" class="secondary lab" aria-label="Lab" hidden>
+    <div id="lab-root"></div>
+  </section>
+
+  <section data-view="instruments" class="secondary" aria-labelledby="instrument-title" hidden>
+    <header class="view-head"><h1 id="instrument-title">Instruments</h1><p id="footer-mode"></p></header>
+    <section id="equipment" class="equipment" aria-labelledby="equipment-title" hidden>
+      <div class="details-head"><h2 id="equipment-title">Equipment</h2><p id="equipment-count"></p></div>
+      <ul id="equipment-list"></ul>
+      <p id="equipment-empty" hidden>No instruments detected.</p>
+      <p id="equipment-disconnect" hidden></p>
+    </section>
+    <section class="supply" aria-label="Supply monitor" id="supply">
+      <div class="supply-id">
+        <span class="supply-icon"><svg aria-hidden="true"><use href="#i-supply"/></svg></span>
+        <div><span class="metric-label">DC power supply</span><h2 id="supply-title">Supply monitor</h2></div>
+      </div>
+      <div class="metric"><span class="metric-label">Voltage setpoint</span><div class="value"><strong id="voltage">—</strong> <small>V</small></div>
+        <div class="range" role="meter" aria-label="Configured voltage" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><i id="range"></i></div></div>
+      <div class="metric"><span class="metric-label">Measured current</span><div class="value"><strong id="current">—</strong> <small>mA</small></div><small class="metric-note" id="measurement"></small></div>
+      <div class="metric"><span class="metric-label">Current limit</span><div class="value"><strong id="limit">—</strong> <small>mA</small></div></div>
+      <div class="metric output-metric"><span class="metric-label">Output</span><div class="output" id="output"><i class="dot"></i>Unknown</div><small id="fault"></small></div>
+    </section>
+
+    <div class="details-head" id="instrument-guide"><h2>Voice commands</h2><p id="footer-devices"></p></div>
+    <div class="instrument-list">
+      <section data-instrument="supply" hidden><div class="device-heading"><h3>DC power supply</h3><span class="device-state"></span></div><span class="device-model" hidden></span><p>“What is the current?”</p></section>
+      <section data-instrument="generator" hidden><div class="device-heading"><h3>Function generator</h3><span class="device-state"></span></div><span class="device-model" hidden></span><p>“What waveforms can the generator make?”</p></section>
+      <section data-instrument="scope" hidden><div class="device-heading"><h3>Oscilloscope</h3><span class="device-state"></span></div><span class="device-model" hidden></span><p>“Measure scope frequency.”</p></section>
+      <section data-instrument="dmm" hidden><div class="device-heading"><h3>Multimeter</h3><span class="device-state"></span></div><span class="device-model" hidden></span><p>“Read the multimeter.”</p></section>
+    </div>
+    <section class="panel captures">
+      <div class="details-head"><h2>Captures</h2></div>
+      <div class="capture-examples"><q>Save a bench snapshot</q><q data-capture="generator" hidden>Take a generator screenshot</q><q data-capture="scope" hidden>Take a scope screenshot</q></div>
+      <ul id="capture-list"><li>Saved instrument images and bench snapshots appear here.</li></ul>
+    </section>
+  </section>
+
+  <section data-view="activity" class="secondary" aria-labelledby="activity-title" hidden>
+    <header class="view-head"><h1 id="activity-title">Activity</h1></header>
+    <section class="panel">
+      <div class="details-head"><h2>Conversation</h2></div>
+      <div class="messages" id="messages" role="log" aria-live="polite"><div class="empty">Your conversation will appear here.</div></div>
+    </section>
+    <section class="panel journal" aria-labelledby="journal-title">
+      <div class="details-head"><h2 id="journal-title">Command log</h2>
+        <div class="journal-links"><a href="/api/journal" download><svg aria-hidden="true"><use href="#i-download"/></svg>Download JSONL</a>
+        <a href="/api/diagnostics" download><svg aria-hidden="true"><use href="#i-download"/></svg>Download diagnostics</a></div>
+      </div>
+      <div class="log-options"><div class="filters" aria-label="Log filter"><button id="all" aria-pressed="true">All traffic</button><button id="writes" aria-pressed="false">Writes only</button></div><span id="last-command"></span></div>
+      <div class="table-scroll" tabindex="0" aria-label="Instrument traffic" role="region">
+        <table><thead><tr><th scope="col">Time</th><th scope="col">Instrument</th><th scope="col">Event</th><th scope="col">Command</th><th scope="col">Readback</th></tr></thead><tbody id="journal-rows"></tbody></table>
+      </div>
+    </section>
+  </section>
+</main>
+</body>
+</html>

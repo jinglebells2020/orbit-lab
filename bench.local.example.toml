@@ -1,0 +1,46 @@
+# Copy to bench.local.toml. First run: python -m bench instruments --identify
+# Match the printed VISA address, model and serial. Leave unused profiles commented.
+current_limit = 0.05
+# probe_catalogs = true  # Read an unfamiliar USBTMC instrument's exported command list.
+
+# To scan on macOS with PyVISA-py, use @py for each pinned profile.
+# In a profile with no pinned instruments, this selects the USB discovery backend:
+# [discovery]
+# backend = "@py"
+
+# Optional exact-model reference for a device that lacks electronic help:
+# [[catalog_references]]
+# manufacturer = "Example Instruments"
+# model = "Example Analyzer"
+# path = "manuals/analyzer-queries.txt"  # One documented SCPI query header per line.
+
+[supply]
+resource = "USB0::0x2A8D::REPLACE_WITH_YOUR_RESOURCE::INSTR"
+serial = "REPLACE_WITH_SUPPLY_SERIAL"
+# backend = "@py"
+
+# [generator]
+# resource = "USB0::..."
+# model = "33522B"
+# serial = "MY..."
+# allow_output = false  # true opts into the confirmed generator output workflow
+# backend = "@py"
+
+# [scope]
+# resource = "GPIB0::7::INSTR"
+# model = "TDS 340"
+# channel = 1
+# serial = "0"  # optional. Many units report 0 in *IDN?
+# RS-232 alternative: use ASRL...::INSTR, match the scope's EOL to LF
+# baud_rate = 9600
+# hardware_flow_control = true
+# Native hardcopy is implemented on GPIB.
+
+# [dmm]
+# resource = "USB0::..."
+# model = "34461A"
+# serial = "MY..."
+# unit = "V"  # required for a generic READ? profile (V, A, ohms or Hz)
+# programming = true  # enables mode selection for supported 3446x/34470 models
+# allow_lead_sensitive_modes = false  # leave off until leads and DUT are set for that mode
+# backend = "@py"

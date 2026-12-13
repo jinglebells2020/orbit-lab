@@ -1,0 +1,17 @@
+# Your own bench: instrument serials, voice transcripts and keys stay on your computer
+bench.usb.toml
+bench.local.toml
+logs/
+*.jsonl
+.env
+.env.*
+
+.venv/
+__pycache__/
+*.pyc
+.pio/
+firmware/BenchTerminal/build/
+firmware/.libs/
+.*-backup-*/
+.claude/
+.DS_Store
