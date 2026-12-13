@@ -196,3 +196,7 @@ Set `BENCH_PERSONA=plain` for straight replies without the dry jokes.
 The tests cover the extra generator settings, wiring notes, scope fitting with mismatch checks, burst capture, a simulated filter's frequency response, multi-step plans (one readback, one yes, step checks, the off-change-on rule), the clipping and current-limit check, one-use approvals, corrected values, front-panel drift, failed-write recovery, the GPT-Live event contract, natural-language routing, simulated multi-instrument control, native screenshots with mocked VISA devices, and the CoreS3 relay end to end against the real bridge with a fake CoreS3. Room acoustics, your instruments' firmware replies and the CoreS3 hardware itself still need a bench test.
 
 [GPT-Live-1.1](https://developers.openai.com/api/docs/models/gpt-live-1.1) · [CoreS3](https://docs.m5stack.com/en/core/CoreS3) · [E36104A](https://www.keysight.com/us/en/product/E36104A/dc-power-supply-35v-1a-35w.html) · [33522B](https://www.keysight.com/us/en/product/33522B/waveform-generator-30-mhz-2-channel-with-arb.html) · [TDS 340 manuals](https://w140.com/tekwiki/wiki/TDS340)
+
+## License
+
+MIT, see [LICENSE](LICENSE). Two parts keep their own licenses: the CoreS3 audio setup adapted from M5Unified (MIT, [LICENSE.M5Unified](firmware/BenchTerminal/LICENSE.M5Unified)) and the Space Grotesk font (SIL Open Font License, [OFL.txt](web/fonts/OFL.txt)).
